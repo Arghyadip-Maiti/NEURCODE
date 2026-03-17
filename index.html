@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yearly Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Lora for headings, Nunito for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js for organic data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="ph ph-book-open"></i> Journal</h2>
+            </div>
+            <div class="sidebar-menu">
+                <h3>Archive</h3>
+                <ul id="year-list">
+                    <!-- Populated by JS -->
+                </ul>
+                <h3 style="margin-top: 2rem;">Settings</h3>
+                <ul id="settings-list" style="list-style: none; padding: 0; margin: 0;">
+                    <li id="open-tags-btn" style="padding: 0.8rem 1rem; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; color: var(--sidebar-text); font-weight: 500; display: flex; align-items: center; gap: 0.75rem;"><i class="ph ph-tag" style="font-size: 1.2rem; opacity: 0.8;"></i> Manage Tags</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <div class="header-container">
+                    <div>
+                        <h1 id="app-title">Overview - 2026</h1>
+                        <p id="app-subtitle" class="subtitle">Select a month to view details</p>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <!-- Expense Breakdown Info -->
+                <div id="expense-breakdown" class="expense-breakdown hidden" style="margin-bottom: 2rem;">
+                    <!-- Rendered dynamically -->
+                </div>
+                
+                <!-- Year View: 12 Months -->
+                <section id="year-view" class="grid-view fade-in">
+                    <!-- Rendered dynamically -->
+                </section>
+
+                <!-- Month View: Days of the Month -->
+                <section id="month-view" class="grid-view hidden slide-up">
+                    <!-- Rendered dynamically -->
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal: View/Add Day Expenses -->
+    <div id="day-modal" class="modal hidden">
+        <div class="modal-content scale-in">
+            <div class="modal-header">
+                <h2 id="modal-date-title">Date</h2>
+                <button class="close-btn" id="close-modal" title="Close"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="day-summary">
+                    <h3>Total spendings</h3>
+                    <h1 id="day-total-display">₹0.00</h1>
+                </div>
+
+                <div class="modal-layout">
+                    <div class="expense-list-container">
+                        <div class="list-header">
+                            <h4>Entries</h4>
+                        </div>
+                        <ul id="expense-list" class="list">
+                            <!-- Rendered dynamically -->
+                        </ul>
+                    </div>
+
+                    <div class="add-expense-section">
+                        <h4>New Entry</h4>
+                        <form id="add-expense-form">
+                            <div class="form-control">
+                                <label for="expense-name">What was it for?</label>
+                                <input type="text" id="expense-name" required placeholder="e.g. Food" list="expense-name-suggestions">
+                                <datalist id="expense-name-suggestions"></datalist>
+                            </div>
+                            <div class="form-control">
+                                <label for="expense-category">Category</label>
+                                <div class="select-wrapper">
+                                    <select id="expense-category" required>
+                                        <option value="" disabled selected>Select category</option>
+                                        <!-- Rendered dynamically -->
+                                    </select>
+                                    <i class="ph ph-caret-down"></i>
+                                </div>
+                            </div>
+                            <div class="form-control">
+                                <label for="expense-amount">Amount (₹)</label>
+                                <input type="number" id="expense-amount" step="0.01" min="0" required
+                                    placeholder="0.00">
+                            </div>
+                            <button type="submit" class="btn primary-btn">Add Note <i class="ph ph-check"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Manage Tags -->
+    <div id="tags-modal" class="modal hidden">
+        <div class="modal-content scale-in">
+            <div class="modal-header">
+                <h2>Manage Tags</h2>
+                <button class="close-btn" id="close-tags-modal" title="Close"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-tag-form" style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <input type="text" id="new-tag-name" required placeholder="New tag name" class="form-control" style="flex: 1; margin: 0;">
+                    <button type="submit" class="btn primary-btn" style="width: auto; padding: 0.5rem 1.5rem;">Add</button>
+                </form>
+                <div class="list-header">
+                    <h4>Your Tags</h4>
+                </div>
+                <ul id="tags-list" class="list" style="margin-bottom: 0;">
+                    <!-- Rendered dynamically -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for modal -->
+    <div id="modal-overlay" class="overlay hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
